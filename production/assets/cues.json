@@ -1,0 +1,426 @@
+[
+ {
+  "index": 0,
+  "start_old": 0.74,
+  "end_old": 2.28,
+  "lines": [
+   [
+    "small",
+    "Tu veux vendre des"
+   ],
+   [
+    "big",
+    "FORMATIONS"
+   ]
+  ],
+  "file": "captions/cue_00.png",
+  "size": [
+   700,
+   182
+  ]
+ },
+ {
+  "index": 1,
+  "start_old": 2.28,
+  "end_old": 3.3,
+  "lines": [
+   [
+    "small",
+    "à des milliers de"
+   ],
+   [
+    "big",
+    "PERSONNES"
+   ]
+  ],
+  "file": "captions/cue_01.png",
+  "size": [
+   634,
+   185
+  ]
+ },
+ {
+  "index": 2,
+  "start_old": 3.98,
+  "end_old": 5.15,
+  "lines": [
+   [
+    "small",
+    "mais tes vidéos ressemblent"
+   ],
+   [
+    "big",
+    "ENCORE À DES"
+   ]
+  ],
+  "file": "captions/cue_02.png",
+  "size": [
+   848,
+   185
+  ]
+ },
+ {
+  "index": 3,
+  "start_old": 5.15,
+  "end_old": 6.79,
+  "lines": [
+   [
+    "small",
+    "des vidéos"
+   ],
+   [
+    "pill",
+    "AMATEURS"
+   ]
+  ],
+  "file": "captions/cue_03.png",
+  "size": [
+   581,
+   195
+  ]
+ },
+ {
+  "index": 4,
+  "start_old": 8.53,
+  "end_old": 10.63,
+  "lines": [
+   [
+    "small",
+    "Certains formateurs vendent"
+   ],
+   [
+    "pill",
+    "DES MILLIERS DE FORMATIONS"
+   ]
+  ],
+  "file": "captions/cue_04.png",
+  "size": [
+   907,
+   163
+  ]
+ },
+ {
+  "index": 5,
+  "start_old": 11.29,
+  "end_old": 13.2,
+  "lines": [
+   [
+    "small",
+    "mais ils savent aussi"
+   ],
+   [
+    "big",
+    "PARFAITEMENT"
+   ]
+  ],
+  "file": "captions/cue_05.png",
+  "size": [
+   807,
+   183
+  ]
+ },
+ {
+  "index": 6,
+  "start_old": 16.27,
+  "end_old": 17.0,
+  "lines": [
+   [
+    "mid",
+    "Parce qu'aujourd'hui,"
+   ]
+  ],
+  "file": "captions/cue_06.png",
+  "size": [
+   769,
+   95
+  ]
+ },
+ {
+  "index": 7,
+  "start_old": 17.32,
+  "end_old": 18.35,
+  "lines": [
+   [
+    "small",
+    "transmettre ton"
+   ],
+   [
+    "big",
+    "EXPERTISE"
+   ]
+  ],
+  "file": "captions/cue_07.png",
+  "size": [
+   570,
+   177
+  ]
+ },
+ {
+  "index": 8,
+  "start_old": 18.35,
+  "end_old": 19.14,
+  "lines": [
+   [
+    "pill",
+    "NE SUFFIT PLUS"
+   ]
+  ],
+  "file": "captions/cue_08.png",
+  "size": [
+   780,
+   126
+  ]
+ },
+ {
+  "index": 9,
+  "start_old": 19.62,
+  "end_old": 21.3,
+  "lines": [
+   [
+    "small",
+    "Il faut aussi savoir"
+   ],
+   [
+    "pill",
+    "CAPTER L'ATTENTION"
+   ]
+  ],
+  "file": "captions/cue_09.png",
+  "size": [
+   896,
+   183
+  ]
+ },
+ {
+  "index": 10,
+  "start_old": 21.3,
+  "end_old": 22.87,
+  "lines": [
+   [
+    "small",
+    "et inspirer"
+   ],
+   [
+    "big",
+    "CONFIANCE"
+   ]
+  ],
+  "file": "captions/cue_10.png",
+  "size": [
+   614,
+   185
+  ]
+ },
+ {
+  "index": 11,
+  "start_old": 23.27,
+  "end_old": 25.5,
+  "lines": [
+   [
+    "small",
+    "Imagine transformer tes"
+   ],
+   [
+    "big",
+    "SIMPLES PRISES"
+   ]
+  ],
+  "file": "captions/cue_11.png",
+  "size": [
+   835,
+   185
+  ]
+ },
+ {
+  "index": 12,
+  "start_old": 28.9,
+  "end_old": 30.97,
+  "lines": [
+   [
+    "small",
+    "et des illustrations"
+   ],
+   [
+    "big",
+    "CAPTIVANTES"
+   ]
+  ],
+  "file": "captions/cue_12.png",
+  "size": [
+   732,
+   185
+  ]
+ },
+ {
+  "index": 13,
+  "start_old": 30.97,
+  "end_old": 32.9,
+  "lines": [
+   [
+    "small",
+    "C'est précisément notre"
+   ],
+   [
+    "big",
+    "SPÉCIALITÉ"
+   ]
+  ],
+  "file": "captions/cue_13.png",
+  "size": [
+   721,
+   185
+  ]
+ },
+ {
+  "index": 14,
+  "start_old": 32.9,
+  "end_old": 34.2,
+  "lines": [
+   [
+    "pill",
+    "VIDEO PRO AI"
+   ]
+  ],
+  "file": "captions/cue_14.png",
+  "size": [
+   698,
+   126
+  ]
+ },
+ {
+  "index": 15,
+  "start_old": 37.2,
+  "end_old": 38.41,
+  "lines": [
+   [
+    "small",
+    "contenu professionnel"
+   ],
+   [
+    "pill",
+    "PREMIUM"
+   ]
+  ],
+  "file": "captions/cue_15.png",
+  "size": [
+   675,
+   195
+  ]
+ },
+ {
+  "index": 16,
+  "start_old": 38.41,
+  "end_old": 39.35,
+  "lines": [
+   [
+    "small",
+    "Si tu es"
+   ],
+   [
+    "big",
+    "FORMATEUR"
+   ]
+  ],
+  "file": "captions/cue_16.png",
+  "size": [
+   656,
+   185
+  ]
+ },
+ {
+  "index": 17,
+  "start_old": 39.35,
+  "end_old": 40.2,
+  "lines": [
+   [
+    "small",
+    "coach ou"
+   ],
+   [
+    "big",
+    "ENTREPRENEUR"
+   ]
+  ],
+  "file": "captions/cue_17.png",
+  "size": [
+   828,
+   182
+  ]
+ },
+ {
+  "index": 18,
+  "start_old": 40.2,
+  "end_old": 41.61,
+  "lines": [
+   [
+    "small",
+    "et que tu veux une"
+   ],
+   [
+    "big",
+    "IMAGE VIDÉO"
+   ]
+  ],
+  "file": "captions/cue_18.png",
+  "size": [
+   700,
+   177
+  ]
+ },
+ {
+  "index": 19,
+  "start_old": 41.61,
+  "end_old": 43.9,
+  "lines": [
+   [
+    "small",
+    "à la hauteur de ton"
+   ],
+   [
+    "big",
+    "EXPERTISE"
+   ]
+  ],
+  "file": "captions/cue_19.png",
+  "size": [
+   571,
+   182
+  ]
+ },
+ {
+  "index": 20,
+  "start_old": 43.9,
+  "end_old": 44.9,
+  "lines": [
+   [
+    "small",
+    "contacte"
+   ],
+   [
+    "pill",
+    "VIDEO PRO AI"
+   ]
+  ],
+  "file": "captions/cue_20.png",
+  "size": [
+   702,
+   187
+  ]
+ },
+ {
+  "index": 21,
+  "start_old": 44.9,
+  "end_old": 46.2,
+  "lines": [
+   [
+    "big",
+    "DÈS MAINTENANT"
+   ]
+  ],
+  "file": "captions/cue_21.png",
+  "size": [
+   886,
+   114
+  ]
+ }
+]

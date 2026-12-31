@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+# Intermédiaires de rendu (régénérables via les scripts) — ne pas versionner :
+# metrics, frames d'analyse, wav, masters temporaires…
+work/
+*.wav
