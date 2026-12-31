@@ -1,0 +1,101 @@
+# Production — « Vidéo sans titre (11).mp4 » → version pro
+
+Montage réalisé **100 % gratuitement et en local** (aucune API payante, aucun
+service externe appelé avec les fichiers) en s'inspirant de la vidéo de
+référence `Video-10_Pro-AI_version-legere_WhatsApp (2).mp4` : sous-titres
+cinétiques à mot-clé sur pilule violette, cartes plein écran violettes,
+punch-ins sur les phrases-clés, voix dynamisée, carte de fin blanche avec le
+logo et un bouton d'action.
+
+## Livrables (`production/output/`)
+
+| Fichier | Usage | Poids |
+|---|---|---|
+| `VIDEO_PRO_AI_Formation_PRO.mp4` | **Master principal** — voix + nappe musicale originale, 1080×1920, 30 fps, CRF 17 | 28 Mo |
+| `VIDEO_PRO_AI_Formation_PRO_voix-seule.mp4` | Même image, **sans musique** (si vous préférez une voix nue) | 28 Mo |
+| `VIDEO_PRO_AI_Formation_PRO_legere_WhatsApp.mp4` | Version partage WhatsApp (≈ 2,2 Mbit/s), même son | 13 Mo |
+| `VIDEO_PRO_AI_Formation_PRO.srt` | Sous-titres corrigés complets (voir plus bas) | — |
+| `miniature_VIDEO_PRO_AI.jpg` | Couverture « TES VIDÉOS AMATEUR ? » pour vos plateformes | — |
+
+Specs du master : H.264 High, 1080×1920 (9:16), 30 fps, yuv420p, 44,85 s,
+AAC 192 kbit/s 48 kHz, `faststart`. Loudness finale mesurée :
+**−14,4 LUFS intégrés, true-peak −1,4 dBTP** (cible TikTok/YouTube/Instagram),
+contre −19,2 LUFS sur la brute.
+
+## Ce qui a été fait sur la brute (46,3 s → 41,9 s de parole + 3 s de fin)
+
+1. **Rythme** — les silences de 0,5 à 1,7 s entre phrases sont ramenés à
+   ≈ 0,23 s (détection `silencedetect` à −30 dB). La vidéo « respire » comme
+   la référence, sans aucun blanc mort. Aucune parole n'est coupée.
+2. **Phrase manquante retrouvée** — la piste de sous-titres d'origine avait un
+   trou de 8,0 s à 16,2 s alors que l'orateur parle. Transcription locale
+   Whisper (voir `scripts/03_transcribe.py`), vérifiée en double passe :
+   > « Certains formateurs vendent des milliers de formations, mais ils
+   > savent aussi parfaitement mettre leur expertise en valeur à travers
+   > leur contenu. »
+   Elle est désormais sous-titrée et illustrée par la carte 1.
+3. **Étalonnage cinéma** — dénoise léger, contraste +7 %, saturation +12 %,
+   balance chaude (highlights) / froide-violacée (ombres), netteté, vignettage.
+   La chemise blanche, qui cramait un peu, redevient lisible.
+4. **Punch-ins** — zooms fixes ×1,0 / ×1,12 / ×1,17 / ×1,20 coupés aux
+   frontières de phrases (finition « Hormozi » de la référence), avec un
+   gros plan sur le « DÈS MAINTENANT » final.
+5. **Sous-titres cinétiques** (22 cues dessinés en Pillow, typo Montserrat) —
+   même langage que la référence : ligne de contexte en blanc, mot-clé en
+   capitales grasses ou en **pilule violette dégradée**. Contour noir épais +
+   dégradé bas de cadre pour rester lisibles sur la chemise blanche
+   (adaptation nécessaire : sur la référence, le sous-titre est sur un hoodie noir).
+   Corrections apportées au passage : « vidéos amateurs », « capter
+   l'attention » (et non « la tension »), marque écrite « VIDEO PRO AI ».
+6. **3 cartes plein écran violettes** (voix continue par-dessus, zoom lent,
+   court fondu interne) aux moments où la référence bascule en plein écran :
+   - 10,2–12,2 s — « METTRE LEUR EXPERTISE **EN VALEUR** »
+   - 21,2–24,6 s — « **PRODUCTION AUDIOVISUELLE** » + puces
+     « Plans cinématographiques / Illustrations captivantes »
+   - 29,9–32,9 s — « CONTENU PROFESSIONNEL **PREMIUM** »
+7. **Logo** — la pastille « play » du logo (détourée depuis votre PNG, dont le
+   fond est en fait transparent) en filigrane haut-droit sur les plans de
+   l'orateur ; logo complet sur la **carte de fin blanche** (comme la fin de la
+   référence) avec le bouton « CONTACTE VIDEO PRO AI » et la cible
+   « Formateurs • Coachs • Entrepreneurs ».
+8. **Son** — voix nettoyée (passe-haut 75 Hz, présence +3 dB à 3 kHz,
+   compression douce), puis **loudnorm 2 passes à −14 LUFS**. Nappe musicale
+   **originale générée en synthèse** (pads Am–F–C–G, arpège, basse pulsée à
+   94 BPM — aucun sample, aucun droit à payer), mélangée en *sidechain* : elle
+   se baisse sous la voix et respire dans les pauses, puis conclut sur la
+   carte de fin. La version « voix seule » est livrée si vous la préférez nue.
+
+## Limites assumées (on ne peut pas refaire le tournage)
+
+- Le décor d'origine (fond gris/chemise blanche) reste : la référence a été
+  tournée dans un studio violet. On compense par l'étalonnage, les cartes
+  violettes et la marque — pas par un faux fond plaqué, qui serait moins propre.
+- Les cartes sont du motion-design graphique (zoom lent + fondu), pas de la
+  3D animée comme dans la référence.
+- La musique est une nappe synthétique discrète, pensée comme un soutien de la voix,
+  pas comme un morceau à part entière. D'où la version « voix seule » en secours.
+
+## Outils utilisés (tous gratuits / open-source)
+
+| Outil | Rôle | Source |
+|---|---|---|
+| FFmpeg 9.0.2 (GPL, x264) | montage, étalonnage, loudnorm, encodage | paquet PyPI `imageio-ffmpeg` |
+| sherpa-onnx + Whisper base int8 | transcription FR locale de la phrase manquante | PyPI + paquet npm public `@jorgepirelarivas/krypton-whisper-base` (poids Whisper MIT, export sherpa-onnx Apache-2.0) |
+| Pillow + NumPy | cartes, sous-titres, miniature, musique synthétique | PyPI |
+| Montserrat (variable) | typographie des cartes/sous-titres | Google Fonts (OFL), dépôt `google/fonts` |
+
+Aucun hébergement externe n'a été nécessaire pour les médias : tout est
+calculé localement à partir de vos trois fichiers.
+
+## Rejouer le montage
+
+```bash
+pip install imageio-ffmpeg pillow numpy sherpa-onnx soundfile
+python3 production/scripts/01_assets.py       # logo, cartes, sous-titres PNG
+python3 production/scripts/02_build_final.py  # montage complet -> production/output/
+# --force : régénère aussi les intermédiaires mis en cache dans /tmp/video_pro_ai_build/
+```
+
+Scripts : `01_assets.py` (graphismes), `02_build_final.py` (timeline,
+étalonnage, punch-ins, musique, loudnorm, miniature, version légère),
+`03_transcribe.py` (transcription Whisper — utile pour vos prochaines brutes).
