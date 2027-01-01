@@ -99,3 +99,58 @@ python3 production/scripts/02_build_final.py  # montage complet -> production/ou
 Scripts : `01_assets.py` (graphismes), `02_build_final.py` (timeline,
 étalonnage, punch-ins, musique, loudnorm, miniature, version légère),
 `03_transcribe.py` (transcription Whisper — utile pour vos prochaines brutes).
+
+---
+
+# V2 « Ultime » (branche `arena/0aace3d1-formation-1`)
+
+Même timeline voix que la V1 (vérifiée au mot près), qualité poussée plus loin :
+
+**Image**
+- Correction d'exposition **par segment** (luminance mesurée sur les 12 segments,
+  médiane ramenée à une valeur cible commune) : plus de pompage de luminosité
+  aux punch-ins.
+- Cartes **animées image par image** (`04_anim_cards.py`) : éléments en cascade
+  (fondu + montée + pop échelonnés), flottement doux, reflet qui balaye l'écran,
+  zoom lent intégré au rendu Pillow, écran final avec logo pop et bouton pulsant.
+- Sous-titres « kinetic » : **pop d'échelle** 0.84→1.0 en 0.16 s + fondu alpha,
+  ancrés en bas à gauche comme dans la référence.
+- Grain cinéma testé puis **écarté sur mesures** : `noise=alls=5` à CRF16 ≈
+  86 Mbit/s contre ≈5 Mbit/s sans grain — coût énorme, bénéfice invisible après
+  compression des plateformes. Le léger grain source est conservé tel quel.
+
+**Audio**
+- Restauration douce validée (la source est déjà propre, SNR ≈31 dB) :
+  déclics, souffle FFT à -38 dB, passe-haut 75 Hz, dé-esseur léger,
+  présence +3 dB @3 kHz / +1.5 dB @6.5 kHz, compression douce. Transcription
+  Whisper identique avant/après ⇒ aucun mot perdu.
+- Ducking sidechain assoupli (attaque plus lente), whoosh synthétiques aux
+  transitions de cartes, note finale sur l'écran logo.
+- Loudnorm master : **-14.4 LUFS, TP -1.35 dBTP** (cible TikTok/Reels/Shorts).
+
+**Assemblage technique**
+- Rendu en **deux passes** (base puis habillage) : la passe unique avec ~29 flux
+  dépassait la mémoire du sandbox (SIGKILL) ; CRF 15 preset medium.
+- ⚠️ Bug corrigé : `zoompan` dans le graphe concat global cassait les
+  timestamps (plans orateur noirs après la 1re carte). Le zoom est désormais
+  **intégré au rendu Pillow** des cartes. Leçon : tester chaque filtre sur un
+  extrait court avant le rendu complet.
+
+**Livrables V2** (`production/output/`) :
+`..._V2_ULTIME.mp4` (maître 9:16), `..._voix-seule.mp4`,
+`..._legere_WhatsApp.mp4`, `..._16x9.mp4` (YouTube, fond flouté),
+`..._-23LUFS_diffusion.mp4` (EBU R128, mesuré -23.0 LUFS / TP -10.0),
+`.srt` + `.ass` + `.vtt`, miniatures A/B/C (`miniature_..._V2.jpg`, `_B`, `_C`).
+
+**QC V2** : blackdetect = seuls les fondus d'entrée de cartes (0.1 s) ;
+re-transcription des extraits début/fin du master = contenu conforme au SRT ;
+toutes les jonctions vérifiées en luminance + visuellement (planches contact).
+
+**Rejouer la V2** :
+```bash
+pip install imageio-ffmpeg pillow numpy sherpa-onnx soundfile
+python3 production/scripts/01_assets.py        # (re)génère les graphismes statiques
+python3 production/scripts/04_anim_cards.py    # cartes animées -> /tmp/video_pro_ai_build/
+python3 production/scripts/05_build_v2.py      # master V2 + voix-seule + légère + SRT + miniature A
+python3 production/scripts/06_declinations_v2.py  # 16:9, -23 LUFS, ASS/VTT, miniatures B/C
+```
