@@ -178,3 +178,39 @@ master : 46,8 % → 42,8 %, écart résiduel −4 pts contre −14,2 avant).
 FaceMesh confirme aussi que le visage reste dans la fenêtre de recadrage sur
 les 13 segments ; RapidOCR relit correctement les sous-titres incrustés
 (t=1,4 s, 4,8 s, 17,8 s) et la miniature.
+
+---
+
+# V3 « Propre » — refonte au rythme de la référence (scripts 07 + 08)
+
+Analyse de la référence à la stack vision : 25 plans en 36,3 s — ouverture
+tenue à visage 43 % pendant 5,5 s pendant que les sous-titres changent toutes
+les ~0,5 s ; séquence de cartes infographiques rapide (≈1 s chacune) ;
+« danse » de punch-ins ±10-25 pts toutes les 0,25-1 s sur la partie liste ;
+appel à l'action tenu en gros plan (≈55 %, 4,5 s).
+
+`07_build_v3.py` applique cette grammaire à notre prise unique, avec des
+mesures plutôt que des impressions :
+- **21 segments** découpés aux bornes des sous-titres (synchro validée ±0,01 s),
+  jamais à cheval sur un trou retiré (assertions dans le script) ;
+- zoom de chaque chunk **calculé par MediaPipe** pour viser : ouverture tenue
+  à 43 % (z≈1,0), alternance large 37 % / serré 50 % (amplitude mesurée
+  ±8-13 pts, chaque changement masqué par le pop du sous-titre), CTA tenu
+  (z=1,0, le visage passe à 56 % quand il se penche) ;
+- la coupure de prise brute à 30,83 s est une frontière de segment protégée :
+  continuité mesurée sur le master 46,8 % → 43,4 % ;
+- le reste est hérité de la V2.2 (cartes animées, audio restauré, étalonnage).
+
+QC V3 : loudnorm −14,40 LUFS / TP −1,44 ; blackdetect = seuls les fondus
+d'entrée de cartes ; OCR relit les sous-titres aux plans punch-in ;
+alternance large/serré vérifiée visuellement (7,0 s vs 9,0 s) sans clipping
+du visage. Plafonds assumés vs référence : pas de karaoké mot-à-mot (aucun
+timing mot fiable — les chunks validés priment), pas de micro-coupes à 0,25 s
+sur prise unique (effet stroboscopique), cartes = design animé unique par
+fenêtre plutôt que rafale d'infographies.
+
+Livrables : `VIDEO_PRO_AI_Formation_V3_PROPRE*.mp4` (+ voix-seule, légère
+WhatsApp, 16x9, −23 LUFS), `.srt/.ass/.vtt`, miniatures A/B/C V3.
+Rejouer : `python3 production/scripts/07_build_v3.py` (configs dans
+`/tmp/video_pro_ai_build_v3`, cartes liées depuis le cache V2 ou à régénérer
+avec `04_anim_cards.py`), puis `08_declinations_v3.py`.
