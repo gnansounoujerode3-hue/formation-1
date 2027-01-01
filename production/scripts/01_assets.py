@@ -274,8 +274,8 @@ CUES = [
     (16.27, 17.00, [("mid", "Parce qu'aujourd'hui,")]),
     (17.32, 18.35, [("small", "transmettre ton"), ("big", "EXPERTISE")]),
     (18.35, 19.14, [("pill", "NE SUFFIT PLUS")]),
-    (19.62, 21.30, [("small", "Il faut aussi savoir"), ("pill", "CAPTER L'ATTENTION")]),
-    (21.30, 22.87, [("small", "et inspirer"), ("big", "CONFIANCE")]),
+    (19.62, 21.72, [("small", "Il faut aussi savoir"), ("pill", "CAPTER L'ATTENTION")]),  # fin alignée sur l'onset réel "et inspirer..." (silence brut 21.55->21.72, mesuré)
+    (21.72, 22.87, [("small", "et inspirer"), ("big", "CONFIANCE")]),
     (23.27, 25.50, [("small", "Imagine transformer tes"), ("big", "SIMPLES PRISES")]),
     # 25.50-28.90 : carte 2
     (28.90, 30.97, [("small", "et des illustrations"), ("big", "CAPTIVANTES")]),
@@ -358,5 +358,6 @@ prev.paste(Image.open(os.path.join(ASSETS, "card1_expertise.png")).resize((540, 
 prev.paste(Image.open(os.path.join(ASSETS, "card2_production.png")).resize((540, 960)), (540, 0))
 prev.paste(Image.open(os.path.join(ASSETS, "card3_premium.png")).resize((540, 960)), (0, 960))
 prev.paste(Image.open(os.path.join(ASSETS, "card_end.png")).resize((540, 960)), (540, 960))
-prev.save(os.path.join(ROOT, "analysis/cards_preview.jpg"), quality=88)
+os.makedirs(os.path.join(ROOT,"analysis"),exist_ok=True)
+prev.save(os.path.join(ROOT, "analysis/cards_preview.jpg"), quality=88)  # dossier recréé (supprimé au nettoyage V1)
 print("assets OK ->", ASSETS)

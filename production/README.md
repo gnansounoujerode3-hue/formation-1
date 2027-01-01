@@ -154,3 +154,10 @@ python3 production/scripts/04_anim_cards.py    # cartes animées -> /tmp/video_p
 python3 production/scripts/05_build_v2.py      # master V2 + voix-seule + légère + SRT + miniature A
 python3 production/scripts/06_declinations_v2.py  # 16:9, -23 LUFS, ASS/VTT, miniatures B/C
 ```
+
+**Correctif V2.1 (audit de synchronisation)** : détection des silences sur la
+brute → les déclenchements de sous-titres vérifiables sont alignés à ±0,01 s ;
+un seul décalage trouvé (« et inspirer confiance » apparaissait 0,42 s trop tôt)
+corrigé dans `01_assets.py` (borne 21,30 → 21,72 s sur la brute). Audit audio :
+aucun pompage du ducking (écarts ≤2,2 dB cartes/parole) ; audit image : 0 %
+de blancs écrêtés sur les 12 segments, aucun halo de netteté à 100 %.
