@@ -161,3 +161,20 @@ un seul décalage trouvé (« et inspirer confiance » apparaissait 0,42 s trop 
 corrigé dans `01_assets.py` (borne 21,30 → 21,72 s sur la brute). Audit audio :
 aucun pompage du ducking (écarts ≤2,2 dB cartes/parole) ; audit image : 0 %
 de blancs écrêtés sur les 12 segments, aucun halo de netteté à 100 %.
+
+**V2.2 — stack « vision » installée et appliquée** : PySceneDetect
+(github.com/Breakthrough/PySceneDetect, 6,0k★ — détection de coupes),
+MediaPipe FaceMesh (github.com/google-ai-edge/mediapipe, 38,5k★ — suivi de
+visage 468 points), RapidOCR (github.com/RapidAI/RapidOCR, 9,0k★ — lecture
+des textes incrustés), OpenCV headless. Installation PyPI :
+`pip install --break-system-packages "scenedetect[opencv-headless]" "mediapipe==0.10.18" rapidocr-onnxruntime opencv-python-headless imageio-ffmpeg soundfile sherpa-onnx`
+(opencv **headless** obligatoire : la version classique exige libGL, absente ;
+mediapipe épinglé en 0.10.18 pour garder l'API `solutions`).
+Résultats sur la brute : la prise est en fait **3 plans** — coupes à 23,03 s
+(déjà masquée par un écart retiré + punch-in) et **30,83 s**, où le visage
+passait brutalement de 46,6 % à 32,4 % de la largeur. Corrigé en V2.2 par un
+punch-in z=1,32 placé exactement sur la coupure (mesuré après coup sur le
+master : 46,8 % → 42,8 %, écart résiduel −4 pts contre −14,2 avant).
+FaceMesh confirme aussi que le visage reste dans la fenêtre de recadrage sur
+les 13 segments ; RapidOCR relit correctement les sous-titres incrustés
+(t=1,4 s, 4,8 s, 17,8 s) et la miniature.
